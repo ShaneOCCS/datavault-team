@@ -7,24 +7,29 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#16181c,#eceef1);--muted:light-dark(#5d6470,#a3aab5);--line:light-dark(#e3e5e9,#2a2e35);--link:light-dark(#1f66b8,#7fb2ec)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#16181c,#eceef1);--muted:light-dark(#5d6470,#a3aab5);--line:light-dark(#e3e5e9,#2a2e35);--blue:#2E7BCF;--blue-dark:#2468b3;--soft:light-dark(#eaf2fb,#16273e)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans",system-ui,sans-serif}
+body{margin:0;border-top:6px solid var(--blue);background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans",system-ui,sans-serif}
 .page{max-width:760px;margin:0 auto;padding:48px max(5vw,16px) 32px}
 h1{font-size:clamp(30px,5vw,40px);font-weight:600;line-height:1.15;margin:0 0 8px}
 .intro{margin:0 0 36px;color:var(--muted);max-width:52ch}
-ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+ul{list-style:none;margin:0;padding:0;border-top:2px solid var(--blue)}
 li{display:grid;grid-template-columns:1fr 150px auto;align-items:center;gap:8px 24px;padding:18px 0;border-bottom:1px solid var(--line)}
 .name{font-weight:600;font-size:18px}
 .role{color:var(--muted)}
-.links{display:flex;gap:20px}
-.links a{color:var(--link);font-weight:500;text-decoration:underline;text-underline-offset:3px;padding:10px 0}
-.links a:hover{text-decoration-thickness:2px}
+.links{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 16px;border-radius:8px;font-weight:500;font-size:15px;text-decoration:none;white-space:nowrap}
+.btn svg{width:17px;height:17px;flex:none}
+.li{background:var(--blue);color:#fff}
+.li:hover{background:var(--blue-dark)}
+.cv{border:1.5px solid var(--blue);color:var(--blue)}
+.cv:hover{background:var(--soft)}
+.btn:focus-visible{outline:3px solid #9cc4ee;outline-offset:2px}
 footer{margin-top:40px;text-align:center;color:var(--muted);font-size:14px}
 @media(max-width:600px){
   .page{padding-top:32px}
   li{grid-template-columns:1fr;gap:2px;padding:16px 0}
-  .links{margin-top:4px}
+  .links{margin-top:10px}
 }
 </style>
 </head>
@@ -51,14 +56,17 @@ footer{margin-top:40px;text-align:center;color:var(--muted);font-size:14px}
 
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
+  const liIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1v5.45h-4v-4.83c0-1.15-.02-2.64-1.6-2.64-1.62 0-1.86 1.26-1.86 2.55v4.92h-4v-11Z"/></svg>';
+  const cvIcon = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 12v6M9 15l3 3 3-3"/></svg>';
+
   //only real links are shown
-  const a = (url, label) => url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${label}</a>` : "";
+  const a = (url, cls, icon, label) => url ? `<a class="btn ${cls}" href="${esc(url)}" target="_blank" rel="noopener">${icon}${label}</a>` : "";
 
   document.getElementById("team").innerHTML = team.map((p) => `
     <li>
       <span class="name">${esc(p.name)}</span>
       <span class="role">${esc(p.role)}</span>
-      <span class="links">${a(p.linkedin, "LinkedIn")}${a(p.resume, "Resume")}</span>
+      <span class="links">${a(p.linkedin, "li", liIcon, "LinkedIn")}${a(p.resume, "cv", cvIcon, "Resume")}</span>
     </li>`).join("");
 }
 </script>
