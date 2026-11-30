@@ -1,4 +1,4 @@
-#Data Vault Team
+# Data Vault Team
 
 The team page for our Data Vault capstone project at Algonquin College. The QR code on our poster links here.
 
