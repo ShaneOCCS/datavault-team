@@ -7,29 +7,31 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#16181c,#eceef1);--muted:light-dark(#5d6470,#a3aab5);--line:light-dark(#e3e5e9,#2a2e35);--blue:#2E7BCF;--blue-dark:#2468b3;--soft:light-dark(#eaf2fb,#16273e)}
+:root{color-scheme:dark;--bg:#0b0c0e;--ink:#f1f3f5;--muted:#9aa1ab;--line:#24282e;--blue:#2E7BCF;--blue-dark:#3b8ae0;--soft:#13243a}
 *{box-sizing:border-box}
 body{margin:0;border-top:6px solid var(--blue);background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans",system-ui,sans-serif}
-.page{max-width:760px;margin:0 auto;padding:48px max(5vw,16px) 32px}
+.page{max-width:880px;margin:0 auto;padding:48px max(5vw,16px) 32px}
 h1{font-size:clamp(30px,5vw,40px);font-weight:600;line-height:1.15;margin:0 0 8px}
 .intro{margin:0 0 36px;color:var(--muted);max-width:52ch}
 ul{list-style:none;margin:0;padding:0;border-top:2px solid var(--blue)}
-li{display:grid;grid-template-columns:1fr 150px auto;align-items:center;gap:8px 24px;padding:18px 0;border-bottom:1px solid var(--line)}
-.name{font-weight:600;font-size:18px}
+li{display:grid;grid-template-columns:minmax(0,1fr) 110px auto;align-items:center;gap:8px 24px;padding:18px 0;border-bottom:1px solid var(--line)}
+.name{font-weight:600;font-size:18px;white-space:nowrap}
 .role{color:var(--muted)}
 .links{display:flex;gap:10px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 16px;border-radius:8px;font-weight:500;font-size:15px;text-decoration:none;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:130px;min-height:44px;padding:0 18px;border-radius:8px;font-weight:500;font-size:15px;text-decoration:none;white-space:nowrap}
 .btn svg{width:17px;height:17px;flex:none}
 .li{background:var(--blue);color:#fff}
 .li:hover{background:var(--blue-dark)}
-.cv{border:1.5px solid var(--blue);color:var(--blue)}
+.cv{border:1.5px solid var(--blue);color:var(--ink)}
 .cv:hover{background:var(--soft)}
 .btn:focus-visible{outline:3px solid #9cc4ee;outline-offset:2px}
 footer{margin-top:40px;text-align:center;color:var(--muted);font-size:14px}
 @media(max-width:600px){
   .page{padding-top:32px}
   li{grid-template-columns:1fr;gap:2px;padding:16px 0}
-  .links{margin-top:10px}
+  .name{white-space:normal}
+  .links{margin-top:10px;display:grid;grid-template-columns:1fr 1fr}
+  .btn{width:100%}
 }
 </style>
 </head>
@@ -45,13 +47,13 @@ footer{margin-top:40px;text-align:center;color:var(--muted);font-size:14px}
 
 <script>
 {
-  //resume: path to a pdf in resumes/, or null to hide the link
+  //resume pdfs live in the resumes/ folder of the repo
   const team = [
-    { name: "Shane O’Connell", role: "Team lead", linkedin: "https://www.linkedin.com/in/shane-oconnell-/", resume: null },
-    { name: "Joshua MacPherson", role: "Back end", linkedin: "https://www.linkedin.com/in/joshua-macpherson/", resume: null },
-    { name: "Phinees Abel Letshu", role: "Back end", linkedin: "https://www.linkedin.com/in/phinees-letshu/", resume: null },
-    { name: "Vishva Gajera", role: "Front end", linkedin: "https://www.linkedin.com/in/vishva-gajera-58405b426/", resume: null },
-    { name: "Khusmitkumar Patel", role: "Front end", linkedin: "https://www.linkedin.com/in/khusmit-patel-65a1b2290/", resume: null },
+    { name: "Shane O’Connell", role: "Team lead", linkedin: "https://www.linkedin.com/in/shane-oconnell-/", resume: "resumes/shane-oconnell.pdf" },
+    { name: "Joshua MacPherson", role: "Back end", linkedin: "https://www.linkedin.com/in/joshua-macpherson/", resume: "resumes/joshua-macpherson.pdf" },
+    { name: "Phinees Abel Letshu", role: "Back end", linkedin: "https://www.linkedin.com/in/phinees-letshu/", resume: "resumes/phinees-abel-letshu.pdf" },
+    { name: "Vishva Gajera", role: "Front end", linkedin: "https://www.linkedin.com/in/vishva-gajera-58405b426/", resume: "resumes/vishva-gajera.pdf" },
+    { name: "Khusmitkumar Patel", role: "Front end", linkedin: "https://www.linkedin.com/in/khusmit-patel-65a1b2290/", resume: "resumes/khusmitkumar-patel.pdf" },
   ];
 
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
