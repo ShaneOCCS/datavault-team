@@ -2,111 +2,64 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Data Vault Team</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE work: a team contact sheet people open from a poster on their phone
-   IDEA the Data Vault app itself: its blue, its shield mark, its card list
-   PICTURE the list of people is the picture, one card each with two big actions
-   COLOUR white ground, ink #0f1b2d, Data Vault blue #2E7BCF leading, deep blue band
-   TYPE Inter 800 for the title, Inter for text (the app's own face)
-   LAYOUT laptop: blue band with title, then a 2-3 column grid of cards; phone: one column, buttons full width */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1420);--ink:light-dark(#0f1b2d,#e8eef7);--muted:light-dark(#55627a,#9fb0c8);--line:light-dark(#dfe6ef,#22324a);--card:light-dark(#ffffff,#111c2c);--blue:#2E7BCF;--band:light-dark(#1d5fae,#123e74);--soft:light-dark(#eaf2fb,#16273e)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
-.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1080px;margin:0 auto}
-header{background:var(--band);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(28px,5vw,56px));padding-bottom:clamp(28px,5vw,52px)}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px}
-.brand svg{width:30px;height:30px;flex:none}
-h1{font-size:clamp(34px,6vw,52px);line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:22px 0 10px}
-.lede{margin:0;max-width:56ch;color:#dbe7f6;font-size:17px}
-main{padding-block:clamp(24px,4vw,44px)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:16px}
-.who{display:flex;align-items:center;gap:14px}
-.av{width:52px;height:52px;border-radius:50%;background:var(--soft);color:var(--blue);display:grid;place-items:center;font-weight:700;font-size:18px;flex:none}
-.name{font-weight:700;font-size:18px;line-height:1.25;margin:0}
-.role{color:var(--muted);font-size:14px;margin:2px 0 0}
-.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto}
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 12px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap}
-.btn svg{width:18px;height:18px;flex:none}
-.li{background:var(--blue);color:#fff}
-.li:hover{background:#2468b3}
-.cv{border:1.5px solid var(--blue);color:var(--blue)}
-.cv:hover{background:var(--soft)}
-.btn:focus-visible{outline:3px solid #9cc4ee;outline-offset:2px}
-.off{background:transparent;border:1.5px dashed var(--line);color:var(--muted);cursor:default}
-footer{border-top:1px solid var(--line);padding-block:22px 32px;color:var(--muted);font-size:14px}
-footer{text-align:center}
-footer p{margin:0 auto;max-width:70ch}
-@media(max-width:380px){.acts{grid-template-columns:1fr}}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#16181c,#eceef1);--muted:light-dark(#5d6470,#a3aab5);--line:light-dark(#e3e5e9,#2a2e35);--link:light-dark(#1f66b8,#7fb2ec)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans",system-ui,sans-serif}
+.page{max-width:760px;margin:0 auto;padding:48px max(5vw,16px) 32px}
+h1{font-size:clamp(30px,5vw,40px);font-weight:600;line-height:1.15;margin:0 0 8px}
+.intro{margin:0 0 36px;color:var(--muted);max-width:52ch}
+ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+li{display:grid;grid-template-columns:1fr 150px auto;align-items:center;gap:8px 24px;padding:18px 0;border-bottom:1px solid var(--line)}
+.name{font-weight:600;font-size:18px}
+.role{color:var(--muted)}
+.links{display:flex;gap:20px}
+.links a{color:var(--link);font-weight:500;text-decoration:underline;text-underline-offset:3px;padding:10px 0}
+.links a:hover{text-decoration-thickness:2px}
+footer{margin-top:40px;text-align:center;color:var(--muted);font-size:14px}
+@media(max-width:600px){
+  .page{padding-top:32px}
+  li{grid-template-columns:1fr;gap:2px;padding:16px 0}
+  .links{margin-top:4px}
+}
 </style>
 </head>
 <body>
+<div class="page">
+  <h1>Data Vault team</h1>
+  <p class="intro">We built Data Vault, an anonymous and secure health records portal, as our capstone project.</p>
 
-<header class="band">
-  <div class="wrap">
-    <div class="brand">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 4 6.5v8.2c0 7.3 5.1 13.4 12 15.3 6.9-1.9 12-8 12-15.3V6.5L16 2Z" fill="#fff"/><path d="M11 15.5h10v7.5H11z" fill="#2E7BCF"/><path d="M13 15.5v-2.3a3 3 0 0 1 6 0v2.3" fill="none" stroke="#2E7BCF" stroke-width="2"/></svg>
-      Data Vault
-    </div>
-    <h1>Meet the team</h1>
-    <p class="lede">We built Data Vault, an anonymous and secure health records portal. Connect with any of us on LinkedIn or open our resumes below.</p>
-  </div>
-</header>
+  <ul id="team"></ul>
 
-<main class="band">
-  <div class="wrap">
-    <div class="grid" id="team"></div>
-  </div>
-</main>
-
-<footer class="band">
-  <div class="wrap">
-    <p>Data Vault capstone project, Computer Engineering Technology – Computing Science, Algonquin College, 2026.</p>
-  </div>
-</footer>
+  <footer>Computer Engineering Technology – Computing Science, Algonquin College, 2026</footer>
+</div>
 
 <script>
 {
-  //team data: linkedin and resume stay null until we have them
+  //resume: path to a pdf in resumes/, or null to hide the link
   const team = [
     { name: "Shane O’Connell", role: "Team lead", linkedin: "https://www.linkedin.com/in/shane-oconnell-/", resume: null },
-    { name: "Joshua MacPherson", role: "Team member", linkedin: "https://www.linkedin.com/in/joshua-macpherson/", resume: null },
-    { name: "Phinees Abel Letshu", role: "Team member", linkedin: "https://www.linkedin.com/in/phinees-letshu/", resume: null },
-    { name: "Vishva Gajera", role: "Team member", linkedin: "https://www.linkedin.com/in/vishva-gajera-58405b426/", resume: null },
-    { name: "Khusmitkumar Patel", role: "Team member", linkedin: "https://www.linkedin.com/in/khusmit-patel-65a1b2290/", resume: null },
+    { name: "Joshua MacPherson", role: "Back end", linkedin: "https://www.linkedin.com/in/joshua-macpherson/", resume: null },
+    { name: "Phinees Abel Letshu", role: "Back end", linkedin: "https://www.linkedin.com/in/phinees-letshu/", resume: null },
+    { name: "Vishva Gajera", role: "Front end", linkedin: "https://www.linkedin.com/in/vishva-gajera-58405b426/", resume: null },
+    { name: "Khusmitkumar Patel", role: "Front end", linkedin: "https://www.linkedin.com/in/khusmit-patel-65a1b2290/", resume: null },
   ];
 
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-  const initials = (n) => n.split(/\s+/).map((w) => w[0]).filter(Boolean).slice(0, 2).join("").toUpperCase();
-  const liIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1v5.45h-4v-4.83c0-1.15-.02-2.64-1.6-2.64-1.62 0-1.86 1.26-1.86 2.55v4.92h-4v-11Z"/></svg>';
-  const cvIcon = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 12v6M9 15l3 3 3-3"/></svg>';
 
-  //https links only, resumes are files published next to this page
-  const link = (url, cls, icon, label, offLabel) =>
-    url && (url.startsWith("https://") || url.startsWith("resumes/"))
-      ? `<a class="btn ${cls}" href="${esc(url)}" target="_blank" rel="noopener">${icon}${label}</a>`
-      : `<span class="btn off" aria-disabled="true">${icon}${offLabel}</span>`;
+  //only real links are shown
+  const a = (url, label) => url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${label}</a>` : "";
 
-  document.getElementById("team").innerHTML = team
-    .map((p) => `
-      <article class="card">
-        <div class="who">
-          <div class="av" aria-hidden="true">${esc(initials(p.name))}</div>
-          <div><p class="name">${esc(p.name)}</p><p class="role">${esc(p.role)}</p></div>
-        </div>
-        <div class="acts">
-          ${link(p.linkedin, "li", liIcon, "LinkedIn", "LinkedIn soon")}
-          ${link(p.resume, "cv", cvIcon, "Resume", "Resume soon")}
-        </div>
-      </article>`)
-    .join("");
+  document.getElementById("team").innerHTML = team.map((p) => `
+    <li>
+      <span class="name">${esc(p.name)}</span>
+      <span class="role">${esc(p.role)}</span>
+      <span class="links">${a(p.linkedin, "LinkedIn")}${a(p.resume, "Resume")}</span>
+    </li>`).join("");
 }
 </script>
 </body>
