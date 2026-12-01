@@ -47,13 +47,13 @@ footer{margin-top:40px;text-align:center;color:var(--muted);font-size:14px}
 
 <script>
 {
-  //resume pdfs live in the resumes/ folder of the repo
+  //resume pdfs live in the resumes/ folder of the repo, null hides the button
   const team = [
     { name: "Shane O’Connell", role: "Team lead", linkedin: "https://www.linkedin.com/in/shane-oconnell-/", resume: "resumes/shane-oconnell.pdf" },
     { name: "Joshua MacPherson", role: "Back end", linkedin: "https://www.linkedin.com/in/joshua-macpherson/", resume: "resumes/joshua-macpherson.pdf" },
-    { name: "Phinees Abel Letshu", role: "Back end", linkedin: "https://www.linkedin.com/in/phinees-letshu/", resume: "resumes/phinees-abel-letshu.pdf" },
-    { name: "Vishva Gajera", role: "Front end", linkedin: "https://www.linkedin.com/in/vishva-gajera-58405b426/", resume: "resumes/vishva-gajera.pdf" },
-    { name: "Khusmitkumar Patel", role: "Front end", linkedin: "https://www.linkedin.com/in/khusmit-patel-65a1b2290/", resume: "resumes/khusmitkumar-patel.pdf" },
+    { name: "Phinees Abel Letshu", role: "Back end", linkedin: "https://www.linkedin.com/in/phinees-letshu/", resume: null },
+    { name: "Vishva Gajera", role: "Front end", linkedin: "https://www.linkedin.com/in/vishva-gajera-58405b426/", resume: null },
+    { name: "Khusmitkumar Patel", role: "Front end", linkedin: "https://www.linkedin.com/in/khusmit-patel-65a1b2290/", resume: null },
   ];
 
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
